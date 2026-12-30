@@ -19,6 +19,7 @@ import { multiplayerClient } from './game/multiplayer';
 import { recordTrophyWin } from './game/rules';
 import { loadSave, persistSave } from './game/storage';
 import type { HudSnapshot, SaveData } from './game/types';
+import { useOnlineStatus } from './hooks/usePWAInstall';
 
 interface EndStats {
   level: number;
@@ -31,6 +32,7 @@ interface EndStats {
 }
 
 export default function App() {
+  const isOnline = useOnlineStatus();
   const [save, setSave] = useState<SaveData>(() => loadSave());
   const [screen, setScreen] = useState<AppScreen>('title');
   const [playState, setPlayState] = useState<PlayState>('playing');
@@ -382,6 +384,17 @@ export default function App() {
           }}
           onExitTitle={handleExitToMenu}
         />
+      )}
+
+      {!isOnline && (
+        <div
+          role="status"
+          dir="rtl"
+          lang="ar"
+          className="fixed bottom-4 left-4 z-50 px-3.5 py-2 rounded-md bg-[#2a1f10]/95 border border-[#d99b38]/55 text-xs text-[#f6e7c8] shadow-lg pointer-events-none"
+        >
+          وضع بدون إنترنت — اللعب الفردي يعمل من النسخة المحفوظة
+        </div>
       )}
     </div>
   );

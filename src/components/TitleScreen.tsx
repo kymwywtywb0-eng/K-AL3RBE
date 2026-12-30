@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Trophy, Users, Layers, Play } from 'lucide-react';
 import type { Difficulty } from '../../shared/types';
 import { TITLE_BG_PATH } from '../game/constants';
+import { InstallGameButton } from './InstallGameButton';
 
 interface TitleScreenProps {
   difficulty: Difficulty;
@@ -24,6 +25,7 @@ export function TitleScreen({
 }: TitleScreenProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
       if (e.code === 'Enter' || e.code === 'Space') {
         e.preventDefault();
         onStartSolo();
@@ -61,8 +63,8 @@ export function TitleScreen({
 
       {/* Main Content anchored in left calm negative space */}
       <main className="relative z-10 w-full h-full flex flex-col justify-between px-6 sm:px-12 lg:px-16 py-8 sm:py-10">
-        {/* Minimal Trophy tally in upper-left */}
-        <div className="flex items-center justify-between">
+        {/* Minimal Trophy tally + Install button */}
+        <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-sm text-[#e6dfd1]/85">
             <span className="inline-flex items-center gap-1.5 font-mono-nums">
               <Trophy className="w-4 h-4 text-[#d99b38]" aria-hidden="true" />
@@ -73,6 +75,7 @@ export function TitleScreen({
             </span>
             <span className="font-mono-nums">Level {highestUnlocked} / 100</span>
           </div>
+          <InstallGameButton />
         </div>
 
         {/* Focal Title Lockup + Actions */}
