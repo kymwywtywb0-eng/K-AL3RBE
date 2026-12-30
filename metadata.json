@@ -1,0 +1,6 @@
+{
+  "name": "AL-QURUN: 100 Trials",
+  "description": "High-difficulty realistic 2D action-platformer with 100 procedural levels, four distinct warriors, dynamic lighting, and 4-player online co-op.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
